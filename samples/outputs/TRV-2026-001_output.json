@@ -1,0 +1,907 @@
+{
+  "claim_id": "TRV-2026-001",
+  "employee": {
+    "id": "E-1001",
+    "name": "Neha Sharma",
+    "grade": "L2"
+  },
+  "trip": {
+    "purpose": "Client meeting",
+    "city": "Pune",
+    "start_date": "2026-06-10",
+    "end_date": "2026-06-11",
+    "city_tier": "tier_1"
+  },
+  "currency": "INR",
+  "total_claimed": 6800.0,
+  "decision": "Approve",
+  "approved_amount": 6800.0,
+  "rejected_amount": 0.0,
+  "deductions": [],
+  "missing_documents": [],
+  "policy_references": [
+    {
+      "id": "TP-4",
+      "title": "Lodging Limits",
+      "quote": "Hotel lodging is capped per night by city tier: Tier-1 ₹6,000/night, Tier-2 ₹4,500/night, Tier-3 ₹3,000/night. Amounts above the applicable nightly cap (× number of nights) are deducted; the within-cap portion remains reimbursable."
+    },
+    {
+      "id": "TP-5",
+      "title": "Meals (Per Diem)",
+      "quote": "Meals are reimbursed on a per-day basis by city tier: Tier-1 ₹1,500/day, Tier-2 ₹1,200/day, Tier-3 ₹1,000/day. Amounts above the applicable daily cap (× number of days) are deducted."
+    },
+    {
+      "id": "TP-6",
+      "title": "Local Transport",
+      "quote": "Local transport (taxi/cab/ride-share/metro) is reimbursed up to a per-day cap by city tier: Tier-1 ₹800/day, Tier-2 ₹600/day, Tier-3 ₹500/day."
+    }
+  ],
+  "confidence": 0.95,
+  "explanation": "All 3 line item(s) are eligible and within policy limits, and required receipts are attached. Approved ₹6,800 in full. Auto-approvable.",
+  "reason_codes": [
+    "WITHIN_POLICY"
+  ],
+  "approver": "auto",
+  "auto_approvable": true,
+  "audit": {
+    "node_timeline": [
+      "intake",
+      "ground",
+      "agent",
+      "tool",
+      "tool",
+      "tool",
+      "tool",
+      "tool",
+      "tool",
+      "tool",
+      "tool",
+      "tool",
+      "tool",
+      "tool",
+      "agent",
+      "finalize",
+      "validate",
+      "gate"
+    ],
+    "steps": [
+      {
+        "n": 1,
+        "node": "intake",
+        "icon": "📥",
+        "label": "Intake",
+        "title": "normalized claim TRV-2026-001",
+        "detail": "city_tier=tier_1 · total_claimed=₹6800.0",
+        "elapsed_ms": 0.0,
+        "args": null,
+        "result": null,
+        "data": {
+          "city_tier": "tier_1",
+          "total_claimed": 6800.0
+        }
+      },
+      {
+        "n": 2,
+        "node": "ground",
+        "icon": "📚",
+        "label": "Grounding",
+        "title": "retrieved 6 policy section(s)",
+        "detail": "sections: TP-4, TP-5, TP-6, TP-2, TP-7, TP-8",
+        "elapsed_ms": 0.6,
+        "args": null,
+        "result": null,
+        "data": {
+          "sections": [
+            "TP-4",
+            "TP-5",
+            "TP-6",
+            "TP-2",
+            "TP-7",
+            "TP-8"
+          ]
+        }
+      },
+      {
+        "n": 3,
+        "node": "agent",
+        "icon": "🧠",
+        "label": "Agent (LLM)",
+        "title": "requested 11 tool(s)",
+        "detail": "",
+        "elapsed_ms": 1.0,
+        "args": null,
+        "result": null,
+        "data": {
+          "llm_input": [
+            {
+              "role": "system",
+              "content": "You are a Travel Reimbursement Approval Agent. Review the employee's claim against company policy and return a well-grounded recommendation: Approve, Partially Approve, Reject, or Manual Review.\n\nYou have tools:\n- lookup_policy(topic): fetch policy sections to cite.\n- check_limit(category, amount, city_tier, units): per-diem/limit + eligibility for ONE line item.\n- check_receipt_completeness(): which required receipts are missing.\n- detect_duplicate(): whether any line item duplicates a past claim.\n- check_approval_threshold(total_amount): required approver / auto-approval.\n- validate_decision(...): sanity-check a draft's arithmetic.\n\nRules:\n- ALWAYS use the tools to obtain limits, eligibility, receipts, duplicates and the approver. NEVER invent limits or amounts.\n- Ground every conclusion in policy and cite section ids (e.g. TP-4).\n- Deduct amounts over a limit (Partially Approve); reject items in excluded categories.\n- Route to Manual Review when a required receipt is missing, a duplicate is suspected, dates conflict, information is missing/contradictory, or you are not confident.\n- Prefer Manual Review over forcing a shaky decision."
+            },
+            {
+              "role": "human",
+              "content": "Claim under review (city tier: tier_1, total claimed: 6800.0 INR):\n{\n  \"claim_id\": \"TRV-2026-001\",\n  \"employee\": {\n    \"id\": \"E-1001\",\n    \"name\": \"Neha Sharma\",\n    \"grade\": \"L2\"\n  },\n  \"trip\": {\n    \"purpose\": \"Client meeting\",\n    \"city\": \"Pune\",\n    \"start_date\": \"2026-06-10\",\n    \"end_date\": \"2026-06-11\",\n    \"city_tier\": \"tier_1\"\n  },\n  \"currency\": \"INR\",\n  \"line_items\": [\n    {\n      \"id\": \"li1\",\n      \"category\": \"lodging\",\n      \"description\": \"Hotel - 1 night\",\n      \"vendor\": \"Cityline Suites\",\n      \"date\": \"2026-06-10\",\n      \"amount\": 5000.0,\n      \"nights\": 1,\n      \"days\": null,\n      \"cabin\": null,\n      \"receipt\": true\n    },\n    {\n      \"id\": \"li2\",\n      \"category\": \"meals\",\n      \"description\": \"Meals - 1 day\",\n      \"vendor\": \"Assorted\",\n      \"date\": \"2026-06-10\",\n      \"amount\": 1200.0,\n      \"nights\": null,\n      \"days\": 1,\n      \"cabin\": null,\n      \"receipt\": true\n    },\n    {\n      \"id\": \"li3\",\n      \"category\": \"local_transport\",\n      \"description\": \"Airport cab\",\n      \"vendor\": \"Ola\",\n      \"date\": \"2026-06-10\",\n      \"amount\": 600.0,\n      \"nights\": null,\n      \"days\": 1,\n      \"cabin\": null,\n      \"receipt\": true\n    }\n  ],\n  \"total_claimed\": 6800.0\n}\n\nRetrieved policy context:\n- [TP-4] Lodging Limits: Hotel lodging is capped per night by city tier: Tier-1 ₹6,000/night, Tier-2 ₹4,500/night, Tier-3 ₹3,000/night. Amounts above the applicable nightly cap (× number of nights) are deducted; the within-cap portion remains reimbursable.\n- [TP-5] Meals (Per Diem): Meals are reimbursed on a per-day basis by city tier: Tier-1 ₹1,500/day, Tier-2 ₹1,200/day, Tier-3 ₹1,000/day. Amounts above the applicable daily cap (× number of days) are deducted.\n- [TP-6] Local Transport: Local transport (taxi/cab/ride-share/metro) is reimbursed up to a per-day cap by city tier: Tier-1 ₹800/day, Tier-2 ₹600/day, Tier-3 ₹500/day.\n- [TP-2] Eligible & Excluded Categories: **Reimbursable categories:** lodging, meals, airfare, local transport, and reasonable miscellaneous business expenses (misc). **Non-reimbursable (excluded) categories:** alcohol, minibar, entertainment, personal expenses, fines/penalties…\n- [TP-7] Receipts & Documentation: A valid receipt must be attached for any single line item above ₹500. If a receipt is missing for a material line item, the expense cannot be verified and the claim is routed to Manual Review rather than approved or rejected outright.\n- [TP-8] Approval Matrix: Total claim amount determines the required approver: up to ₹10,000 may be auto-approved; ₹10,001–₹50,000 requires manager approval; ₹50,001–₹200,000 requires finance-head approval; above ₹200,000 requires CFO approval. The approver level…\n\nUse your tools to verify limits, receipts, duplicates and the approval threshold. When you have enough evidence, stop calling tools."
+            }
+          ],
+          "llm_response": {
+            "content": "",
+            "tool_calls": [
+              {
+                "name": "lookup_policy",
+                "args": {
+                  "topic": "local_transport"
+                }
+              },
+              {
+                "name": "lookup_policy",
+                "args": {
+                  "topic": "lodging"
+                }
+              },
+              {
+                "name": "lookup_policy",
+                "args": {
+                  "topic": "meals"
+                }
+              },
+              {
+                "name": "lookup_policy",
+                "args": {
+                  "topic": "receipts"
+                }
+              },
+              {
+                "name": "lookup_policy",
+                "args": {
+                  "topic": "approval"
+                }
+              },
+              {
+                "name": "check_limit",
+                "args": {
+                  "category": "lodging",
+                  "amount": 5000.0,
+                  "city_tier": "tier_1",
+                  "units": 1
+                }
+              },
+              {
+                "name": "check_limit",
+                "args": {
+                  "category": "meals",
+                  "amount": 1200.0,
+                  "city_tier": "tier_1",
+                  "units": 1
+                }
+              },
+              {
+                "name": "check_limit",
+                "args": {
+                  "category": "local_transport",
+                  "amount": 600.0,
+                  "city_tier": "tier_1",
+                  "units": 1
+                }
+              },
+              {
+                "name": "check_receipt_completeness",
+                "args": {}
+              },
+              {
+                "name": "detect_duplicate",
+                "args": {}
+              },
+              {
+                "name": "check_approval_threshold",
+                "args": {
+                  "total_amount": 6800.0
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "n": 4,
+        "node": "tool",
+        "icon": "🛠️",
+        "label": "Tool call",
+        "title": "lookup_policy(topic=local_transport)",
+        "detail": "1 section(s): TP-6",
+        "elapsed_ms": 1.5,
+        "args": {
+          "topic": "local_transport"
+        },
+        "result": [
+          {
+            "id": "TP-6",
+            "title": "Local Transport",
+            "quote": "Local transport (taxi/cab/ride-share/metro) is reimbursed up to a per-day cap by city tier: Tier-1 ₹800/day, Tier-2 ₹600/day, Tier-3 ₹500/day."
+          }
+        ],
+        "data": {
+          "args": {
+            "topic": "local_transport"
+          },
+          "result": [
+            {
+              "id": "TP-6",
+              "title": "Local Transport",
+              "quote": "Local transport (taxi/cab/ride-share/metro) is reimbursed up to a per-day cap by city tier: Tier-1 ₹800/day, Tier-2 ₹600/day, Tier-3 ₹500/day."
+            }
+          ]
+        }
+      },
+      {
+        "n": 5,
+        "node": "tool",
+        "icon": "🛠️",
+        "label": "Tool call",
+        "title": "lookup_policy(topic=lodging)",
+        "detail": "1 section(s): TP-4",
+        "elapsed_ms": 1.6,
+        "args": {
+          "topic": "lodging"
+        },
+        "result": [
+          {
+            "id": "TP-4",
+            "title": "Lodging Limits",
+            "quote": "Hotel lodging is capped per night by city tier: Tier-1 ₹6,000/night, Tier-2 ₹4,500/night, Tier-3 ₹3,000/night. Amounts above the applicable nightly cap (× number of nights) are deducted; the within-cap portion remains reimbursable."
+          }
+        ],
+        "data": {
+          "args": {
+            "topic": "lodging"
+          },
+          "result": [
+            {
+              "id": "TP-4",
+              "title": "Lodging Limits",
+              "quote": "Hotel lodging is capped per night by city tier: Tier-1 ₹6,000/night, Tier-2 ₹4,500/night, Tier-3 ₹3,000/night. Amounts above the applicable nightly cap (× number of nights) are deducted; the within-cap portion remains reimbursable."
+            }
+          ]
+        }
+      },
+      {
+        "n": 6,
+        "node": "tool",
+        "icon": "🛠️",
+        "label": "Tool call",
+        "title": "lookup_policy(topic=meals)",
+        "detail": "1 section(s): TP-5",
+        "elapsed_ms": 1.8,
+        "args": {
+          "topic": "meals"
+        },
+        "result": [
+          {
+            "id": "TP-5",
+            "title": "Meals (Per Diem)",
+            "quote": "Meals are reimbursed on a per-day basis by city tier: Tier-1 ₹1,500/day, Tier-2 ₹1,200/day, Tier-3 ₹1,000/day. Amounts above the applicable daily cap (× number of days) are deducted."
+          }
+        ],
+        "data": {
+          "args": {
+            "topic": "meals"
+          },
+          "result": [
+            {
+              "id": "TP-5",
+              "title": "Meals (Per Diem)",
+              "quote": "Meals are reimbursed on a per-day basis by city tier: Tier-1 ₹1,500/day, Tier-2 ₹1,200/day, Tier-3 ₹1,000/day. Amounts above the applicable daily cap (× number of days) are deducted."
+            }
+          ]
+        }
+      },
+      {
+        "n": 7,
+        "node": "tool",
+        "icon": "🛠️",
+        "label": "Tool call",
+        "title": "lookup_policy(topic=receipts)",
+        "detail": "1 section(s): TP-7",
+        "elapsed_ms": 1.9,
+        "args": {
+          "topic": "receipts"
+        },
+        "result": [
+          {
+            "id": "TP-7",
+            "title": "Receipts & Documentation",
+            "quote": "A valid receipt must be attached for any single line item above ₹500. If a receipt is missing for a material line item, the expense cannot be verified and the claim is routed to Manual Review rather than approved or rejected outright."
+          }
+        ],
+        "data": {
+          "args": {
+            "topic": "receipts"
+          },
+          "result": [
+            {
+              "id": "TP-7",
+              "title": "Receipts & Documentation",
+              "quote": "A valid receipt must be attached for any single line item above ₹500. If a receipt is missing for a material line item, the expense cannot be verified and the claim is routed to Manual Review rather than approved or rejected outright."
+            }
+          ]
+        }
+      },
+      {
+        "n": 8,
+        "node": "tool",
+        "icon": "🛠️",
+        "label": "Tool call",
+        "title": "lookup_policy(topic=approval)",
+        "detail": "1 section(s): TP-8",
+        "elapsed_ms": 2.0,
+        "args": {
+          "topic": "approval"
+        },
+        "result": [
+          {
+            "id": "TP-8",
+            "title": "Approval Matrix",
+            "quote": "Total claim amount determines the required approver: up to ₹10,000 may be auto-approved; ₹10,001–₹50,000 requires manager approval; ₹50,001–₹200,000 requires finance-head approval; above ₹200,000 requires CFO approval. The approver level…"
+          }
+        ],
+        "data": {
+          "args": {
+            "topic": "approval"
+          },
+          "result": [
+            {
+              "id": "TP-8",
+              "title": "Approval Matrix",
+              "quote": "Total claim amount determines the required approver: up to ₹10,000 may be auto-approved; ₹10,001–₹50,000 requires manager approval; ₹50,001–₹200,000 requires finance-head approval; above ₹200,000 requires CFO approval. The approver level…"
+            }
+          ]
+        }
+      },
+      {
+        "n": 9,
+        "node": "tool",
+        "icon": "🛠️",
+        "label": "Tool call",
+        "title": "check_limit(category=lodging, amount=5000.0, city_tier=tier_1, units=1)",
+        "detail": "lodging: eligible=True, allowed=5000.0, overage=0.0",
+        "elapsed_ms": 2.2,
+        "args": {
+          "category": "lodging",
+          "amount": 5000.0,
+          "city_tier": "tier_1",
+          "units": 1
+        },
+        "result": {
+          "category": "lodging",
+          "eligible": true,
+          "claimed": 5000.0,
+          "limit": 6000.0,
+          "allowed": 5000.0,
+          "overage": 0.0,
+          "within_limit": true,
+          "basis": "6000/night × 1 (tier_1)",
+          "policy_ref": "TP-4"
+        },
+        "data": {
+          "args": {
+            "category": "lodging",
+            "amount": 5000.0,
+            "city_tier": "tier_1",
+            "units": 1
+          },
+          "result": {
+            "category": "lodging",
+            "eligible": true,
+            "claimed": 5000.0,
+            "limit": 6000.0,
+            "allowed": 5000.0,
+            "overage": 0.0,
+            "within_limit": true,
+            "basis": "6000/night × 1 (tier_1)",
+            "policy_ref": "TP-4"
+          }
+        }
+      },
+      {
+        "n": 10,
+        "node": "tool",
+        "icon": "🛠️",
+        "label": "Tool call",
+        "title": "check_limit(category=meals, amount=1200.0, city_tier=tier_1, units=1)",
+        "detail": "meals: eligible=True, allowed=1200.0, overage=0.0",
+        "elapsed_ms": 2.3,
+        "args": {
+          "category": "meals",
+          "amount": 1200.0,
+          "city_tier": "tier_1",
+          "units": 1
+        },
+        "result": {
+          "category": "meals",
+          "eligible": true,
+          "claimed": 1200.0,
+          "limit": 1500.0,
+          "allowed": 1200.0,
+          "overage": 0.0,
+          "within_limit": true,
+          "basis": "1500/day × 1 (tier_1)",
+          "policy_ref": "TP-5"
+        },
+        "data": {
+          "args": {
+            "category": "meals",
+            "amount": 1200.0,
+            "city_tier": "tier_1",
+            "units": 1
+          },
+          "result": {
+            "category": "meals",
+            "eligible": true,
+            "claimed": 1200.0,
+            "limit": 1500.0,
+            "allowed": 1200.0,
+            "overage": 0.0,
+            "within_limit": true,
+            "basis": "1500/day × 1 (tier_1)",
+            "policy_ref": "TP-5"
+          }
+        }
+      },
+      {
+        "n": 11,
+        "node": "tool",
+        "icon": "🛠️",
+        "label": "Tool call",
+        "title": "check_limit(category=local_transport, amount=600.0, city_tier=tier_1, units=1)",
+        "detail": "local_transport: eligible=True, allowed=600.0, overage=0.0",
+        "elapsed_ms": 2.5,
+        "args": {
+          "category": "local_transport",
+          "amount": 600.0,
+          "city_tier": "tier_1",
+          "units": 1
+        },
+        "result": {
+          "category": "local_transport",
+          "eligible": true,
+          "claimed": 600.0,
+          "limit": 800.0,
+          "allowed": 600.0,
+          "overage": 0.0,
+          "within_limit": true,
+          "basis": "800/day × 1 (tier_1)",
+          "policy_ref": "TP-6"
+        },
+        "data": {
+          "args": {
+            "category": "local_transport",
+            "amount": 600.0,
+            "city_tier": "tier_1",
+            "units": 1
+          },
+          "result": {
+            "category": "local_transport",
+            "eligible": true,
+            "claimed": 600.0,
+            "limit": 800.0,
+            "allowed": 600.0,
+            "overage": 0.0,
+            "within_limit": true,
+            "basis": "800/day × 1 (tier_1)",
+            "policy_ref": "TP-6"
+          }
+        }
+      },
+      {
+        "n": 12,
+        "node": "tool",
+        "icon": "🛠️",
+        "label": "Tool call",
+        "title": "check_receipt_completeness()",
+        "detail": "missing=0, all_present=True",
+        "elapsed_ms": 2.6,
+        "args": {},
+        "result": {
+          "threshold": 500,
+          "required": [
+            "li1",
+            "li2",
+            "li3"
+          ],
+          "present": [
+            "li1",
+            "li2",
+            "li3"
+          ],
+          "missing": [],
+          "all_present": true
+        },
+        "data": {
+          "args": {},
+          "result": {
+            "threshold": 500,
+            "required": [
+              "li1",
+              "li2",
+              "li3"
+            ],
+            "present": [
+              "li1",
+              "li2",
+              "li3"
+            ],
+            "missing": [],
+            "all_present": true
+          }
+        }
+      },
+      {
+        "n": 13,
+        "node": "tool",
+        "icon": "🛠️",
+        "label": "Tool call",
+        "title": "detect_duplicate()",
+        "detail": "is_duplicate=False, matches=0",
+        "elapsed_ms": 2.8,
+        "args": {},
+        "result": {
+          "is_duplicate": false,
+          "matches": []
+        },
+        "data": {
+          "args": {},
+          "result": {
+            "is_duplicate": false,
+            "matches": []
+          }
+        }
+      },
+      {
+        "n": 14,
+        "node": "tool",
+        "icon": "🛠️",
+        "label": "Tool call",
+        "title": "check_approval_threshold(total_amount=6800.0)",
+        "detail": "approver=auto, auto_approvable=True",
+        "elapsed_ms": 3.0,
+        "args": {
+          "total_amount": 6800.0
+        },
+        "result": {
+          "total": 6800.0,
+          "approver": "auto",
+          "auto_approvable": true
+        },
+        "data": {
+          "args": {
+            "total_amount": 6800.0
+          },
+          "result": {
+            "total": 6800.0,
+            "approver": "auto",
+            "auto_approvable": true
+          }
+        }
+      },
+      {
+        "n": 15,
+        "node": "agent",
+        "icon": "🧠",
+        "label": "Agent (LLM)",
+        "title": "ready to finalize",
+        "detail": "",
+        "elapsed_ms": 3.2,
+        "args": null,
+        "result": null,
+        "data": {
+          "llm_input": [
+            {
+              "role": "system",
+              "content": "You are a Travel Reimbursement Approval Agent. Review the employee's claim against company policy and return a well-grounded recommendation: Approve, Partially Approve, Reject, or Manual Review.\n\nYou have tools:\n- lookup_policy(topic): fetch policy sections to cite.\n- check_limit(category, amount, city_tier, units): per-diem/limit + eligibility for ONE line item.\n- check_receipt_completeness(): which required receipts are missing.\n- detect_duplicate(): whether any line item duplicates a past claim.\n- check_approval_threshold(total_amount): required approver / auto-approval.\n- validate_decision(...): sanity-check a draft's arithmetic.\n\nRules:\n- ALWAYS use the tools to obtain limits, eligibility, receipts, duplicates and the approver. NEVER invent limits or amounts.\n- Ground every conclusion in policy and cite section ids (e.g. TP-4).\n- Deduct amounts over a limit (Partially Approve); reject items in excluded categories.\n- Route to Manual Review when a required receipt is missing, a duplicate is suspected, dates conflict, information is missing/contradictory, or you are not confident.\n- Prefer Manual Review over forcing a shaky decision."
+            },
+            {
+              "role": "human",
+              "content": "Claim under review (city tier: tier_1, total claimed: 6800.0 INR):\n{\n  \"claim_id\": \"TRV-2026-001\",\n  \"employee\": {\n    \"id\": \"E-1001\",\n    \"name\": \"Neha Sharma\",\n    \"grade\": \"L2\"\n  },\n  \"trip\": {\n    \"purpose\": \"Client meeting\",\n    \"city\": \"Pune\",\n    \"start_date\": \"2026-06-10\",\n    \"end_date\": \"2026-06-11\",\n    \"city_tier\": \"tier_1\"\n  },\n  \"currency\": \"INR\",\n  \"line_items\": [\n    {\n      \"id\": \"li1\",\n      \"category\": \"lodging\",\n      \"description\": \"Hotel - 1 night\",\n      \"vendor\": \"Cityline Suites\",\n      \"date\": \"2026-06-10\",\n      \"amount\": 5000.0,\n      \"nights\": 1,\n      \"days\": null,\n      \"cabin\": null,\n      \"receipt\": true\n    },\n    {\n      \"id\": \"li2\",\n      \"category\": \"meals\",\n      \"description\": \"Meals - 1 day\",\n      \"vendor\": \"Assorted\",\n      \"date\": \"2026-06-10\",\n      \"amount\": 1200.0,\n      \"nights\": null,\n      \"days\": 1,\n      \"cabin\": null,\n      \"receipt\": true\n    },\n    {\n      \"id\": \"li3\",\n      \"category\": \"local_transport\",\n      \"description\": \"Airport cab\",\n      \"vendor\": \"Ola\",\n      \"date\": \"2026-06-10\",\n      \"amount\": 600.0,\n      \"nights\": null,\n      \"days\": 1,\n      \"cabin\": null,\n      \"receipt\": true\n    }\n  ],\n  \"total_claimed\": 6800.0\n}\n\nRetrieved policy context:\n- [TP-4] Lodging Limits: Hotel lodging is capped per night by city tier: Tier-1 ₹6,000/night, Tier-2 ₹4,500/night, Tier-3 ₹3,000/night. Amounts above the applicable nightly cap (× number of nights) are deducted; the within-cap portion remains reimbursable.\n- [TP-5] Meals (Per Diem): Meals are reimbursed on a per-day basis by city tier: Tier-1 ₹1,500/day, Tier-2 ₹1,200/day, Tier-3 ₹1,000/day. Amounts above the applicable daily cap (× number of days) are deducted.\n- [TP-6] Local Transport: Local transport (taxi/cab/ride-share/metro) is reimbursed up to a per-day cap by city tier: Tier-1 ₹800/day, Tier-2 ₹600/day, Tier-3 ₹500/day.\n- [TP-2] Eligible & Excluded Categories: **Reimbursable categories:** lodging, meals, airfare, local transport, and reasonable miscellaneous business expenses (misc). **Non-reimbursable (excluded) categories:** alcohol, minibar, entertainment, personal expenses, fines/penalties…\n- [TP-7] Receipts & Documentation: A valid receipt must be attached for any single line item above ₹500. If a receipt is missing for a material line item, the expense cannot be verified and the claim is routed to Manual Review rather than approved or rejected outright.\n- [TP-8] Approval Matrix: Total claim amount determines the required approver: up to ₹10,000 may be auto-approved; ₹10,001–₹50,000 requires manager approval; ₹50,001–₹200,000 requires finance-head approval; above ₹200,000 requires CFO approval. The approver level…\n\nUse your tools to verify limits, receipts, duplicates and the approval threshold. When you have enough evidence, stop calling tools."
+            },
+            {
+              "role": "ai",
+              "content": "",
+              "tool_calls": [
+                {
+                  "name": "lookup_policy",
+                  "args": {
+                    "topic": "local_transport"
+                  }
+                },
+                {
+                  "name": "lookup_policy",
+                  "args": {
+                    "topic": "lodging"
+                  }
+                },
+                {
+                  "name": "lookup_policy",
+                  "args": {
+                    "topic": "meals"
+                  }
+                },
+                {
+                  "name": "lookup_policy",
+                  "args": {
+                    "topic": "receipts"
+                  }
+                },
+                {
+                  "name": "lookup_policy",
+                  "args": {
+                    "topic": "approval"
+                  }
+                },
+                {
+                  "name": "check_limit",
+                  "args": {
+                    "category": "lodging",
+                    "amount": 5000.0,
+                    "city_tier": "tier_1",
+                    "units": 1
+                  }
+                },
+                {
+                  "name": "check_limit",
+                  "args": {
+                    "category": "meals",
+                    "amount": 1200.0,
+                    "city_tier": "tier_1",
+                    "units": 1
+                  }
+                },
+                {
+                  "name": "check_limit",
+                  "args": {
+                    "category": "local_transport",
+                    "amount": 600.0,
+                    "city_tier": "tier_1",
+                    "units": 1
+                  }
+                },
+                {
+                  "name": "check_receipt_completeness",
+                  "args": {}
+                },
+                {
+                  "name": "detect_duplicate",
+                  "args": {}
+                },
+                {
+                  "name": "check_approval_threshold",
+                  "args": {
+                    "total_amount": 6800.0
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "name": "lookup_policy",
+              "content": "[{\"id\": \"TP-6\", \"title\": \"Local Transport\", \"quote\": \"Local transport (taxi/cab/ride-share/metro) is reimbursed up to a per-day cap by city tier: Tier-1 \\u20b9800/day, Tier-2 \\u20b9600/day, Tier-3 \\u20b9500/day.\"}]"
+            },
+            {
+              "role": "tool",
+              "name": "lookup_policy",
+              "content": "[{\"id\": \"TP-4\", \"title\": \"Lodging Limits\", \"quote\": \"Hotel lodging is capped per night by city tier: Tier-1 \\u20b96,000/night, Tier-2 \\u20b94,500/night, Tier-3 \\u20b93,000/night. Amounts above the applicable nightly cap (\\u00d7 number of ni…"
+            },
+            {
+              "role": "tool",
+              "name": "lookup_policy",
+              "content": "[{\"id\": \"TP-5\", \"title\": \"Meals (Per Diem)\", \"quote\": \"Meals are reimbursed on a per-day basis by city tier: Tier-1 \\u20b91,500/day, Tier-2 \\u20b91,200/day, Tier-3 \\u20b91,000/day. Amounts above the applicable daily cap (\\u00d7 number of da…"
+            },
+            {
+              "role": "tool",
+              "name": "lookup_policy",
+              "content": "[{\"id\": \"TP-7\", \"title\": \"Receipts & Documentation\", \"quote\": \"A valid receipt must be attached for any single line item above \\u20b9500. If a receipt is missing for a material line item, the expense cannot be verified and the claim is rout…"
+            },
+            {
+              "role": "tool",
+              "name": "lookup_policy",
+              "content": "[{\"id\": \"TP-8\", \"title\": \"Approval Matrix\", \"quote\": \"Total claim amount determines the required approver: up to \\u20b910,000 may be auto-approved; \\u20b910,001\\u2013\\u20b950,000 requires manager approval; \\u20b950,001\\u2013\\u20b9200,000 re…"
+            },
+            {
+              "role": "tool",
+              "name": "check_limit",
+              "content": "{\"category\": \"lodging\", \"eligible\": true, \"claimed\": 5000.0, \"limit\": 6000.0, \"allowed\": 5000.0, \"overage\": 0.0, \"within_limit\": true, \"basis\": \"6000/night \\u00d7 1 (tier_1)\", \"policy_ref\": \"TP-4\"}"
+            },
+            {
+              "role": "tool",
+              "name": "check_limit",
+              "content": "{\"category\": \"meals\", \"eligible\": true, \"claimed\": 1200.0, \"limit\": 1500.0, \"allowed\": 1200.0, \"overage\": 0.0, \"within_limit\": true, \"basis\": \"1500/day \\u00d7 1 (tier_1)\", \"policy_ref\": \"TP-5\"}"
+            },
+            {
+              "role": "tool",
+              "name": "check_limit",
+              "content": "{\"category\": \"local_transport\", \"eligible\": true, \"claimed\": 600.0, \"limit\": 800.0, \"allowed\": 600.0, \"overage\": 0.0, \"within_limit\": true, \"basis\": \"800/day \\u00d7 1 (tier_1)\", \"policy_ref\": \"TP-6\"}"
+            },
+            {
+              "role": "tool",
+              "name": "check_receipt_completeness",
+              "content": "{\"threshold\": 500, \"required\": [\"li1\", \"li2\", \"li3\"], \"present\": [\"li1\", \"li2\", \"li3\"], \"missing\": [], \"all_present\": true}"
+            },
+            {
+              "role": "tool",
+              "name": "detect_duplicate",
+              "content": "{\"is_duplicate\": false, \"matches\": []}"
+            },
+            {
+              "role": "tool",
+              "name": "check_approval_threshold",
+              "content": "{\"total\": 6800.0, \"approver\": \"auto\", \"auto_approvable\": true}"
+            }
+          ],
+          "llm_response": {
+            "content": "Collected all tool results; proceeding to finalize.",
+            "tool_calls": []
+          }
+        }
+      },
+      {
+        "n": 16,
+        "node": "finalize",
+        "icon": "📝",
+        "label": "Finalize",
+        "title": "draft via deterministic-engine (mock)",
+        "detail": "draft decision: Approve",
+        "elapsed_ms": 3.5,
+        "args": null,
+        "result": null,
+        "data": {
+          "decision": "Approve",
+          "llm_input": null,
+          "response": {
+            "decision": "Approve",
+            "approved_amount": 6800.0,
+            "rejected_amount": 0.0,
+            "deductions": [],
+            "missing_documents": [],
+            "policy_references": [
+              {
+                "id": "TP-4",
+                "title": "Lodging Limits",
+                "quote": "Hotel lodging is capped per night by city tier: Tier-1 ₹6,000/night, Tier-2 ₹4,500/night, Tier-3 ₹3,000/night. Amounts above the applicable nightly cap (× number of nights) are deducted; the within-cap portion remains reimbursable."
+              },
+              {
+                "id": "TP-5",
+                "title": "Meals (Per Diem)",
+                "quote": "Meals are reimbursed on a per-day basis by city tier: Tier-1 ₹1,500/day, Tier-2 ₹1,200/day, Tier-3 ₹1,000/day. Amounts above the applicable daily cap (× number of days) are deducted."
+              },
+              {
+                "id": "TP-6",
+                "title": "Local Transport",
+                "quote": "Local transport (taxi/cab/ride-share/metro) is reimbursed up to a per-day cap by city tier: Tier-1 ₹800/day, Tier-2 ₹600/day, Tier-3 ₹500/day."
+              }
+            ],
+            "confidence": 0.95,
+            "explanation": "All 3 line item(s) are eligible and within policy limits, and required receipts are attached. Approved ₹6,800 in full. Auto-approvable.",
+            "reason_codes": [
+              "WITHIN_POLICY"
+            ]
+          }
+        }
+      },
+      {
+        "n": 17,
+        "node": "validate",
+        "icon": "✅",
+        "label": "Validate",
+        "title": "reconciled draft with engine",
+        "detail": "no discrepancies with engine",
+        "elapsed_ms": 3.7,
+        "args": null,
+        "result": null,
+        "data": {
+          "issues": [],
+          "draft": {
+            "decision": "Approve",
+            "approved_amount": 6800.0,
+            "rejected_amount": 0.0,
+            "deductions": [],
+            "missing_documents": [],
+            "policy_references": [
+              {
+                "id": "TP-4",
+                "title": "Lodging Limits",
+                "quote": "Hotel lodging is capped per night by city tier: Tier-1 ₹6,000/night, Tier-2 ₹4,500/night, Tier-3 ₹3,000/night. Amounts above the applicable nightly cap (× number of nights) are deducted; the within-cap portion remains reimbursable."
+              },
+              {
+                "id": "TP-5",
+                "title": "Meals (Per Diem)",
+                "quote": "Meals are reimbursed on a per-day basis by city tier: Tier-1 ₹1,500/day, Tier-2 ₹1,200/day, Tier-3 ₹1,000/day. Amounts above the applicable daily cap (× number of days) are deducted."
+              },
+              {
+                "id": "TP-6",
+                "title": "Local Transport",
+                "quote": "Local transport (taxi/cab/ride-share/metro) is reimbursed up to a per-day cap by city tier: Tier-1 ₹800/day, Tier-2 ₹600/day, Tier-3 ₹500/day."
+              }
+            ],
+            "confidence": 0.95,
+            "explanation": "All 3 line item(s) are eligible and within policy limits, and required receipts are attached. Approved ₹6,800 in full. Auto-approvable.",
+            "reason_codes": [
+              "WITHIN_POLICY"
+            ]
+          },
+          "final": {
+            "decision": "Approve",
+            "approved_amount": 6800.0,
+            "rejected_amount": 0.0,
+            "deductions": [],
+            "missing_documents": [],
+            "policy_references": [
+              {
+                "id": "TP-4",
+                "title": "Lodging Limits",
+                "quote": "Hotel lodging is capped per night by city tier: Tier-1 ₹6,000/night, Tier-2 ₹4,500/night, Tier-3 ₹3,000/night. Amounts above the applicable nightly cap (× number of nights) are deducted; the within-cap portion remains reimbursable."
+              },
+              {
+                "id": "TP-5",
+                "title": "Meals (Per Diem)",
+                "quote": "Meals are reimbursed on a per-day basis by city tier: Tier-1 ₹1,500/day, Tier-2 ₹1,200/day, Tier-3 ₹1,000/day. Amounts above the applicable daily cap (× number of days) are deducted."
+              },
+              {
+                "id": "TP-6",
+                "title": "Local Transport",
+                "quote": "Local transport (taxi/cab/ride-share/metro) is reimbursed up to a per-day cap by city tier: Tier-1 ₹800/day, Tier-2 ₹600/day, Tier-3 ₹500/day."
+              }
+            ],
+            "confidence": 0.95,
+            "explanation": "All 3 line item(s) are eligible and within policy limits, and required receipts are attached. Approved ₹6,800 in full. Auto-approvable.",
+            "reason_codes": [
+              "WITHIN_POLICY"
+            ]
+          }
+        }
+      },
+      {
+        "n": 18,
+        "node": "gate",
+        "icon": "🚦",
+        "label": "Gate",
+        "title": "final decision: Approve",
+        "detail": "confidence=0.95 · reason_codes: WITHIN_POLICY",
+        "elapsed_ms": 3.8,
+        "args": null,
+        "result": null,
+        "data": {
+          "reason_codes": [
+            "WITHIN_POLICY"
+          ],
+          "confidence": 0.95
+        }
+      }
+    ],
+    "n_steps": 18,
+    "n_tools": 11,
+    "total_ms": 3.8,
+    "policy_retrieved": [
+      {
+        "id": "TP-4",
+        "title": "Lodging Limits"
+      },
+      {
+        "id": "TP-5",
+        "title": "Meals (Per Diem)"
+      },
+      {
+        "id": "TP-6",
+        "title": "Local Transport"
+      },
+      {
+        "id": "TP-2",
+        "title": "Eligible & Excluded Categories"
+      },
+      {
+        "id": "TP-7",
+        "title": "Receipts & Documentation"
+      },
+      {
+        "id": "TP-8",
+        "title": "Approval Matrix"
+      }
+    ]
+  }
+}

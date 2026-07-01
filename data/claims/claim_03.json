@@ -1,0 +1,15 @@
+{
+  "claim_id": "TRV-2026-003",
+  "employee": { "id": "E-1003", "name": "Rahul Verma", "grade": "L1" },
+  "trip": {
+    "purpose": "Team offsite",
+    "city": "Goa",
+    "start_date": "2026-04-05",
+    "end_date": "2026-04-06"
+  },
+  "currency": "INR",
+  "line_items": [
+    { "id": "li1", "category": "entertainment", "description": "Casino & club night", "vendor": "Club XYZ", "date": "2026-04-05", "amount": 6000, "receipt": true },
+    { "id": "li2", "category": "alcohol", "description": "Bar tab", "vendor": "Beach Bar", "date": "2026-04-05", "amount": 1800, "receipt": true }
+  ]
+}

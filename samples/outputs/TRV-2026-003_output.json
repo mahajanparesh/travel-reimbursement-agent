@@ -1,0 +1,782 @@
+{
+  "claim_id": "TRV-2026-003",
+  "employee": {
+    "id": "E-1003",
+    "name": "Rahul Verma",
+    "grade": "L1"
+  },
+  "trip": {
+    "purpose": "Team offsite",
+    "city": "Goa",
+    "start_date": "2026-04-05",
+    "end_date": "2026-04-06",
+    "city_tier": "tier_3"
+  },
+  "currency": "INR",
+  "total_claimed": 7800.0,
+  "decision": "Reject",
+  "approved_amount": 0.0,
+  "rejected_amount": 7800.0,
+  "deductions": [
+    {
+      "line_item": "Casino & club night",
+      "amount": 6000.0,
+      "reason": "Ineligible category: entertainment",
+      "policy_ref": "TP-2"
+    },
+    {
+      "line_item": "Bar tab",
+      "amount": 1800.0,
+      "reason": "Ineligible category: alcohol",
+      "policy_ref": "TP-2"
+    }
+  ],
+  "missing_documents": [],
+  "policy_references": [
+    {
+      "id": "TP-2",
+      "title": "Eligible & Excluded Categories",
+      "quote": "**Reimbursable categories:** lodging, meals, airfare, local transport, and reasonable miscellaneous business expenses (misc). **Non-reimbursable (excluded) categories:** alcohol, minibar, entertainment, personal expenses, fines/penalties…"
+    }
+  ],
+  "confidence": 0.9,
+  "explanation": "No reimbursable amount: all claimed items fall under excluded categories (see TP-2). Rejected ₹7,800.",
+  "reason_codes": [
+    "INELIGIBLE_CATEGORY"
+  ],
+  "approver": "auto",
+  "auto_approvable": true,
+  "audit": {
+    "node_timeline": [
+      "intake",
+      "ground",
+      "agent",
+      "tool",
+      "tool",
+      "tool",
+      "tool",
+      "tool",
+      "tool",
+      "tool",
+      "tool",
+      "tool",
+      "agent",
+      "finalize",
+      "validate",
+      "gate"
+    ],
+    "steps": [
+      {
+        "n": 1,
+        "node": "intake",
+        "icon": "📥",
+        "label": "Intake",
+        "title": "normalized claim TRV-2026-003",
+        "detail": "city_tier=tier_3 · total_claimed=₹7800.0",
+        "elapsed_ms": 0.0,
+        "args": null,
+        "result": null,
+        "data": {
+          "city_tier": "tier_3",
+          "total_claimed": 7800.0
+        }
+      },
+      {
+        "n": 2,
+        "node": "ground",
+        "icon": "📚",
+        "label": "Grounding",
+        "title": "retrieved 3 policy section(s)",
+        "detail": "sections: TP-2, TP-7, TP-8",
+        "elapsed_ms": 0.2,
+        "args": null,
+        "result": null,
+        "data": {
+          "sections": [
+            "TP-2",
+            "TP-7",
+            "TP-8"
+          ]
+        }
+      },
+      {
+        "n": 3,
+        "node": "agent",
+        "icon": "🧠",
+        "label": "Agent (LLM)",
+        "title": "requested 9 tool(s)",
+        "detail": "",
+        "elapsed_ms": 0.4,
+        "args": null,
+        "result": null,
+        "data": {
+          "llm_input": [
+            {
+              "role": "system",
+              "content": "You are a Travel Reimbursement Approval Agent. Review the employee's claim against company policy and return a well-grounded recommendation: Approve, Partially Approve, Reject, or Manual Review.\n\nYou have tools:\n- lookup_policy(topic): fetch policy sections to cite.\n- check_limit(category, amount, city_tier, units): per-diem/limit + eligibility for ONE line item.\n- check_receipt_completeness(): which required receipts are missing.\n- detect_duplicate(): whether any line item duplicates a past claim.\n- check_approval_threshold(total_amount): required approver / auto-approval.\n- validate_decision(...): sanity-check a draft's arithmetic.\n\nRules:\n- ALWAYS use the tools to obtain limits, eligibility, receipts, duplicates and the approver. NEVER invent limits or amounts.\n- Ground every conclusion in policy and cite section ids (e.g. TP-4).\n- Deduct amounts over a limit (Partially Approve); reject items in excluded categories.\n- Route to Manual Review when a required receipt is missing, a duplicate is suspected, dates conflict, information is missing/contradictory, or you are not confident.\n- Prefer Manual Review over forcing a shaky decision."
+            },
+            {
+              "role": "human",
+              "content": "Claim under review (city tier: tier_3, total claimed: 7800.0 INR):\n{\n  \"claim_id\": \"TRV-2026-003\",\n  \"employee\": {\n    \"id\": \"E-1003\",\n    \"name\": \"Rahul Verma\",\n    \"grade\": \"L1\"\n  },\n  \"trip\": {\n    \"purpose\": \"Team offsite\",\n    \"city\": \"Goa\",\n    \"start_date\": \"2026-04-05\",\n    \"end_date\": \"2026-04-06\",\n    \"city_tier\": \"tier_3\"\n  },\n  \"currency\": \"INR\",\n  \"line_items\": [\n    {\n      \"id\": \"li1\",\n      \"category\": \"entertainment\",\n      \"description\": \"Casino & club night\",\n      \"vendor\": \"Club XYZ\",\n      \"date\": \"2026-04-05\",\n      \"amount\": 6000.0,\n      \"nights\": null,\n      \"days\": null,\n      \"cabin\": null,\n      \"receipt\": true\n    },\n    {\n      \"id\": \"li2\",\n      \"category\": \"alcohol\",\n      \"description\": \"Bar tab\",\n      \"vendor\": \"Beach Bar\",\n      \"date\": \"2026-04-05\",\n      \"amount\": 1800.0,\n      \"nights\": null,\n      \"days\": null,\n      \"cabin\": null,\n      \"receipt\": true\n    }\n  ],\n  \"total_claimed\": 7800.0\n}\n\nRetrieved policy context:\n- [TP-2] Eligible & Excluded Categories: **Reimbursable categories:** lodging, meals, airfare, local transport, and reasonable miscellaneous business expenses (misc). **Non-reimbursable (excluded) categories:** alcohol, minibar, entertainment, personal expenses, fines/penalties…\n- [TP-7] Receipts & Documentation: A valid receipt must be attached for any single line item above ₹500. If a receipt is missing for a material line item, the expense cannot be verified and the claim is routed to Manual Review rather than approved or rejected outright.\n- [TP-8] Approval Matrix: Total claim amount determines the required approver: up to ₹10,000 may be auto-approved; ₹10,001–₹50,000 requires manager approval; ₹50,001–₹200,000 requires finance-head approval; above ₹200,000 requires CFO approval. The approver level…\n\nUse your tools to verify limits, receipts, duplicates and the approval threshold. When you have enough evidence, stop calling tools."
+            }
+          ],
+          "llm_response": {
+            "content": "",
+            "tool_calls": [
+              {
+                "name": "lookup_policy",
+                "args": {
+                  "topic": "alcohol"
+                }
+              },
+              {
+                "name": "lookup_policy",
+                "args": {
+                  "topic": "entertainment"
+                }
+              },
+              {
+                "name": "lookup_policy",
+                "args": {
+                  "topic": "receipts"
+                }
+              },
+              {
+                "name": "lookup_policy",
+                "args": {
+                  "topic": "approval"
+                }
+              },
+              {
+                "name": "check_limit",
+                "args": {
+                  "category": "entertainment",
+                  "amount": 6000.0,
+                  "city_tier": "tier_3",
+                  "units": 1
+                }
+              },
+              {
+                "name": "check_limit",
+                "args": {
+                  "category": "alcohol",
+                  "amount": 1800.0,
+                  "city_tier": "tier_3",
+                  "units": 1
+                }
+              },
+              {
+                "name": "check_receipt_completeness",
+                "args": {}
+              },
+              {
+                "name": "detect_duplicate",
+                "args": {}
+              },
+              {
+                "name": "check_approval_threshold",
+                "args": {
+                  "total_amount": 7800.0
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "n": 4,
+        "node": "tool",
+        "icon": "🛠️",
+        "label": "Tool call",
+        "title": "lookup_policy(topic=alcohol)",
+        "detail": "1 section(s): TP-2",
+        "elapsed_ms": 0.9,
+        "args": {
+          "topic": "alcohol"
+        },
+        "result": [
+          {
+            "id": "TP-2",
+            "title": "Eligible & Excluded Categories",
+            "quote": "**Reimbursable categories:** lodging, meals, airfare, local transport, and reasonable miscellaneous business expenses (misc). **Non-reimbursable (excluded) categories:** alcohol, minibar, entertainment, personal expenses, fines/penalties…"
+          }
+        ],
+        "data": {
+          "args": {
+            "topic": "alcohol"
+          },
+          "result": [
+            {
+              "id": "TP-2",
+              "title": "Eligible & Excluded Categories",
+              "quote": "**Reimbursable categories:** lodging, meals, airfare, local transport, and reasonable miscellaneous business expenses (misc). **Non-reimbursable (excluded) categories:** alcohol, minibar, entertainment, personal expenses, fines/penalties…"
+            }
+          ]
+        }
+      },
+      {
+        "n": 5,
+        "node": "tool",
+        "icon": "🛠️",
+        "label": "Tool call",
+        "title": "lookup_policy(topic=entertainment)",
+        "detail": "1 section(s): TP-2",
+        "elapsed_ms": 1.0,
+        "args": {
+          "topic": "entertainment"
+        },
+        "result": [
+          {
+            "id": "TP-2",
+            "title": "Eligible & Excluded Categories",
+            "quote": "**Reimbursable categories:** lodging, meals, airfare, local transport, and reasonable miscellaneous business expenses (misc). **Non-reimbursable (excluded) categories:** alcohol, minibar, entertainment, personal expenses, fines/penalties…"
+          }
+        ],
+        "data": {
+          "args": {
+            "topic": "entertainment"
+          },
+          "result": [
+            {
+              "id": "TP-2",
+              "title": "Eligible & Excluded Categories",
+              "quote": "**Reimbursable categories:** lodging, meals, airfare, local transport, and reasonable miscellaneous business expenses (misc). **Non-reimbursable (excluded) categories:** alcohol, minibar, entertainment, personal expenses, fines/penalties…"
+            }
+          ]
+        }
+      },
+      {
+        "n": 6,
+        "node": "tool",
+        "icon": "🛠️",
+        "label": "Tool call",
+        "title": "lookup_policy(topic=receipts)",
+        "detail": "1 section(s): TP-7",
+        "elapsed_ms": 1.2,
+        "args": {
+          "topic": "receipts"
+        },
+        "result": [
+          {
+            "id": "TP-7",
+            "title": "Receipts & Documentation",
+            "quote": "A valid receipt must be attached for any single line item above ₹500. If a receipt is missing for a material line item, the expense cannot be verified and the claim is routed to Manual Review rather than approved or rejected outright."
+          }
+        ],
+        "data": {
+          "args": {
+            "topic": "receipts"
+          },
+          "result": [
+            {
+              "id": "TP-7",
+              "title": "Receipts & Documentation",
+              "quote": "A valid receipt must be attached for any single line item above ₹500. If a receipt is missing for a material line item, the expense cannot be verified and the claim is routed to Manual Review rather than approved or rejected outright."
+            }
+          ]
+        }
+      },
+      {
+        "n": 7,
+        "node": "tool",
+        "icon": "🛠️",
+        "label": "Tool call",
+        "title": "lookup_policy(topic=approval)",
+        "detail": "1 section(s): TP-8",
+        "elapsed_ms": 1.3,
+        "args": {
+          "topic": "approval"
+        },
+        "result": [
+          {
+            "id": "TP-8",
+            "title": "Approval Matrix",
+            "quote": "Total claim amount determines the required approver: up to ₹10,000 may be auto-approved; ₹10,001–₹50,000 requires manager approval; ₹50,001–₹200,000 requires finance-head approval; above ₹200,000 requires CFO approval. The approver level…"
+          }
+        ],
+        "data": {
+          "args": {
+            "topic": "approval"
+          },
+          "result": [
+            {
+              "id": "TP-8",
+              "title": "Approval Matrix",
+              "quote": "Total claim amount determines the required approver: up to ₹10,000 may be auto-approved; ₹10,001–₹50,000 requires manager approval; ₹50,001–₹200,000 requires finance-head approval; above ₹200,000 requires CFO approval. The approver level…"
+            }
+          ]
+        }
+      },
+      {
+        "n": 8,
+        "node": "tool",
+        "icon": "🛠️",
+        "label": "Tool call",
+        "title": "check_limit(category=entertainment, amount=6000.0, city_tier=tier_3, units=1)",
+        "detail": "entertainment: eligible=False, allowed=0.0, overage=6000.0",
+        "elapsed_ms": 1.4,
+        "args": {
+          "category": "entertainment",
+          "amount": 6000.0,
+          "city_tier": "tier_3",
+          "units": 1
+        },
+        "result": {
+          "category": "entertainment",
+          "eligible": false,
+          "claimed": 6000.0,
+          "limit": 0.0,
+          "allowed": 0.0,
+          "overage": 6000.0,
+          "within_limit": false,
+          "basis": "excluded category 'entertainment'",
+          "policy_ref": "TP-2"
+        },
+        "data": {
+          "args": {
+            "category": "entertainment",
+            "amount": 6000.0,
+            "city_tier": "tier_3",
+            "units": 1
+          },
+          "result": {
+            "category": "entertainment",
+            "eligible": false,
+            "claimed": 6000.0,
+            "limit": 0.0,
+            "allowed": 0.0,
+            "overage": 6000.0,
+            "within_limit": false,
+            "basis": "excluded category 'entertainment'",
+            "policy_ref": "TP-2"
+          }
+        }
+      },
+      {
+        "n": 9,
+        "node": "tool",
+        "icon": "🛠️",
+        "label": "Tool call",
+        "title": "check_limit(category=alcohol, amount=1800.0, city_tier=tier_3, units=1)",
+        "detail": "alcohol: eligible=False, allowed=0.0, overage=1800.0",
+        "elapsed_ms": 1.6,
+        "args": {
+          "category": "alcohol",
+          "amount": 1800.0,
+          "city_tier": "tier_3",
+          "units": 1
+        },
+        "result": {
+          "category": "alcohol",
+          "eligible": false,
+          "claimed": 1800.0,
+          "limit": 0.0,
+          "allowed": 0.0,
+          "overage": 1800.0,
+          "within_limit": false,
+          "basis": "excluded category 'alcohol'",
+          "policy_ref": "TP-2"
+        },
+        "data": {
+          "args": {
+            "category": "alcohol",
+            "amount": 1800.0,
+            "city_tier": "tier_3",
+            "units": 1
+          },
+          "result": {
+            "category": "alcohol",
+            "eligible": false,
+            "claimed": 1800.0,
+            "limit": 0.0,
+            "allowed": 0.0,
+            "overage": 1800.0,
+            "within_limit": false,
+            "basis": "excluded category 'alcohol'",
+            "policy_ref": "TP-2"
+          }
+        }
+      },
+      {
+        "n": 10,
+        "node": "tool",
+        "icon": "🛠️",
+        "label": "Tool call",
+        "title": "check_receipt_completeness()",
+        "detail": "missing=0, all_present=True",
+        "elapsed_ms": 1.7,
+        "args": {},
+        "result": {
+          "threshold": 500,
+          "required": [
+            "li1",
+            "li2"
+          ],
+          "present": [
+            "li1",
+            "li2"
+          ],
+          "missing": [],
+          "all_present": true
+        },
+        "data": {
+          "args": {},
+          "result": {
+            "threshold": 500,
+            "required": [
+              "li1",
+              "li2"
+            ],
+            "present": [
+              "li1",
+              "li2"
+            ],
+            "missing": [],
+            "all_present": true
+          }
+        }
+      },
+      {
+        "n": 11,
+        "node": "tool",
+        "icon": "🛠️",
+        "label": "Tool call",
+        "title": "detect_duplicate()",
+        "detail": "is_duplicate=False, matches=0",
+        "elapsed_ms": 1.8,
+        "args": {},
+        "result": {
+          "is_duplicate": false,
+          "matches": []
+        },
+        "data": {
+          "args": {},
+          "result": {
+            "is_duplicate": false,
+            "matches": []
+          }
+        }
+      },
+      {
+        "n": 12,
+        "node": "tool",
+        "icon": "🛠️",
+        "label": "Tool call",
+        "title": "check_approval_threshold(total_amount=7800.0)",
+        "detail": "approver=auto, auto_approvable=True",
+        "elapsed_ms": 1.9,
+        "args": {
+          "total_amount": 7800.0
+        },
+        "result": {
+          "total": 7800.0,
+          "approver": "auto",
+          "auto_approvable": true
+        },
+        "data": {
+          "args": {
+            "total_amount": 7800.0
+          },
+          "result": {
+            "total": 7800.0,
+            "approver": "auto",
+            "auto_approvable": true
+          }
+        }
+      },
+      {
+        "n": 13,
+        "node": "agent",
+        "icon": "🧠",
+        "label": "Agent (LLM)",
+        "title": "ready to finalize",
+        "detail": "",
+        "elapsed_ms": 2.1,
+        "args": null,
+        "result": null,
+        "data": {
+          "llm_input": [
+            {
+              "role": "system",
+              "content": "You are a Travel Reimbursement Approval Agent. Review the employee's claim against company policy and return a well-grounded recommendation: Approve, Partially Approve, Reject, or Manual Review.\n\nYou have tools:\n- lookup_policy(topic): fetch policy sections to cite.\n- check_limit(category, amount, city_tier, units): per-diem/limit + eligibility for ONE line item.\n- check_receipt_completeness(): which required receipts are missing.\n- detect_duplicate(): whether any line item duplicates a past claim.\n- check_approval_threshold(total_amount): required approver / auto-approval.\n- validate_decision(...): sanity-check a draft's arithmetic.\n\nRules:\n- ALWAYS use the tools to obtain limits, eligibility, receipts, duplicates and the approver. NEVER invent limits or amounts.\n- Ground every conclusion in policy and cite section ids (e.g. TP-4).\n- Deduct amounts over a limit (Partially Approve); reject items in excluded categories.\n- Route to Manual Review when a required receipt is missing, a duplicate is suspected, dates conflict, information is missing/contradictory, or you are not confident.\n- Prefer Manual Review over forcing a shaky decision."
+            },
+            {
+              "role": "human",
+              "content": "Claim under review (city tier: tier_3, total claimed: 7800.0 INR):\n{\n  \"claim_id\": \"TRV-2026-003\",\n  \"employee\": {\n    \"id\": \"E-1003\",\n    \"name\": \"Rahul Verma\",\n    \"grade\": \"L1\"\n  },\n  \"trip\": {\n    \"purpose\": \"Team offsite\",\n    \"city\": \"Goa\",\n    \"start_date\": \"2026-04-05\",\n    \"end_date\": \"2026-04-06\",\n    \"city_tier\": \"tier_3\"\n  },\n  \"currency\": \"INR\",\n  \"line_items\": [\n    {\n      \"id\": \"li1\",\n      \"category\": \"entertainment\",\n      \"description\": \"Casino & club night\",\n      \"vendor\": \"Club XYZ\",\n      \"date\": \"2026-04-05\",\n      \"amount\": 6000.0,\n      \"nights\": null,\n      \"days\": null,\n      \"cabin\": null,\n      \"receipt\": true\n    },\n    {\n      \"id\": \"li2\",\n      \"category\": \"alcohol\",\n      \"description\": \"Bar tab\",\n      \"vendor\": \"Beach Bar\",\n      \"date\": \"2026-04-05\",\n      \"amount\": 1800.0,\n      \"nights\": null,\n      \"days\": null,\n      \"cabin\": null,\n      \"receipt\": true\n    }\n  ],\n  \"total_claimed\": 7800.0\n}\n\nRetrieved policy context:\n- [TP-2] Eligible & Excluded Categories: **Reimbursable categories:** lodging, meals, airfare, local transport, and reasonable miscellaneous business expenses (misc). **Non-reimbursable (excluded) categories:** alcohol, minibar, entertainment, personal expenses, fines/penalties…\n- [TP-7] Receipts & Documentation: A valid receipt must be attached for any single line item above ₹500. If a receipt is missing for a material line item, the expense cannot be verified and the claim is routed to Manual Review rather than approved or rejected outright.\n- [TP-8] Approval Matrix: Total claim amount determines the required approver: up to ₹10,000 may be auto-approved; ₹10,001–₹50,000 requires manager approval; ₹50,001–₹200,000 requires finance-head approval; above ₹200,000 requires CFO approval. The approver level…\n\nUse your tools to verify limits, receipts, duplicates and the approval threshold. When you have enough evidence, stop calling tools."
+            },
+            {
+              "role": "ai",
+              "content": "",
+              "tool_calls": [
+                {
+                  "name": "lookup_policy",
+                  "args": {
+                    "topic": "alcohol"
+                  }
+                },
+                {
+                  "name": "lookup_policy",
+                  "args": {
+                    "topic": "entertainment"
+                  }
+                },
+                {
+                  "name": "lookup_policy",
+                  "args": {
+                    "topic": "receipts"
+                  }
+                },
+                {
+                  "name": "lookup_policy",
+                  "args": {
+                    "topic": "approval"
+                  }
+                },
+                {
+                  "name": "check_limit",
+                  "args": {
+                    "category": "entertainment",
+                    "amount": 6000.0,
+                    "city_tier": "tier_3",
+                    "units": 1
+                  }
+                },
+                {
+                  "name": "check_limit",
+                  "args": {
+                    "category": "alcohol",
+                    "amount": 1800.0,
+                    "city_tier": "tier_3",
+                    "units": 1
+                  }
+                },
+                {
+                  "name": "check_receipt_completeness",
+                  "args": {}
+                },
+                {
+                  "name": "detect_duplicate",
+                  "args": {}
+                },
+                {
+                  "name": "check_approval_threshold",
+                  "args": {
+                    "total_amount": 7800.0
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "name": "lookup_policy",
+              "content": "[{\"id\": \"TP-2\", \"title\": \"Eligible & Excluded Categories\", \"quote\": \"**Reimbursable categories:** lodging, meals, airfare, local transport, and reasonable miscellaneous business expenses (misc). **Non-reimbursable (excluded) categories:** a…"
+            },
+            {
+              "role": "tool",
+              "name": "lookup_policy",
+              "content": "[{\"id\": \"TP-2\", \"title\": \"Eligible & Excluded Categories\", \"quote\": \"**Reimbursable categories:** lodging, meals, airfare, local transport, and reasonable miscellaneous business expenses (misc). **Non-reimbursable (excluded) categories:** a…"
+            },
+            {
+              "role": "tool",
+              "name": "lookup_policy",
+              "content": "[{\"id\": \"TP-7\", \"title\": \"Receipts & Documentation\", \"quote\": \"A valid receipt must be attached for any single line item above \\u20b9500. If a receipt is missing for a material line item, the expense cannot be verified and the claim is rout…"
+            },
+            {
+              "role": "tool",
+              "name": "lookup_policy",
+              "content": "[{\"id\": \"TP-8\", \"title\": \"Approval Matrix\", \"quote\": \"Total claim amount determines the required approver: up to \\u20b910,000 may be auto-approved; \\u20b910,001\\u2013\\u20b950,000 requires manager approval; \\u20b950,001\\u2013\\u20b9200,000 re…"
+            },
+            {
+              "role": "tool",
+              "name": "check_limit",
+              "content": "{\"category\": \"entertainment\", \"eligible\": false, \"claimed\": 6000.0, \"limit\": 0.0, \"allowed\": 0.0, \"overage\": 6000.0, \"within_limit\": false, \"basis\": \"excluded category 'entertainment'\", \"policy_ref\": \"TP-2\"}"
+            },
+            {
+              "role": "tool",
+              "name": "check_limit",
+              "content": "{\"category\": \"alcohol\", \"eligible\": false, \"claimed\": 1800.0, \"limit\": 0.0, \"allowed\": 0.0, \"overage\": 1800.0, \"within_limit\": false, \"basis\": \"excluded category 'alcohol'\", \"policy_ref\": \"TP-2\"}"
+            },
+            {
+              "role": "tool",
+              "name": "check_receipt_completeness",
+              "content": "{\"threshold\": 500, \"required\": [\"li1\", \"li2\"], \"present\": [\"li1\", \"li2\"], \"missing\": [], \"all_present\": true}"
+            },
+            {
+              "role": "tool",
+              "name": "detect_duplicate",
+              "content": "{\"is_duplicate\": false, \"matches\": []}"
+            },
+            {
+              "role": "tool",
+              "name": "check_approval_threshold",
+              "content": "{\"total\": 7800.0, \"approver\": \"auto\", \"auto_approvable\": true}"
+            }
+          ],
+          "llm_response": {
+            "content": "Collected all tool results; proceeding to finalize.",
+            "tool_calls": []
+          }
+        }
+      },
+      {
+        "n": 14,
+        "node": "finalize",
+        "icon": "📝",
+        "label": "Finalize",
+        "title": "draft via deterministic-engine (mock)",
+        "detail": "draft decision: Reject",
+        "elapsed_ms": 2.3,
+        "args": null,
+        "result": null,
+        "data": {
+          "decision": "Reject",
+          "llm_input": null,
+          "response": {
+            "decision": "Reject",
+            "approved_amount": 0.0,
+            "rejected_amount": 7800.0,
+            "deductions": [
+              {
+                "line_item": "Casino & club night",
+                "amount": 6000.0,
+                "reason": "Ineligible category: entertainment",
+                "policy_ref": "TP-2"
+              },
+              {
+                "line_item": "Bar tab",
+                "amount": 1800.0,
+                "reason": "Ineligible category: alcohol",
+                "policy_ref": "TP-2"
+              }
+            ],
+            "missing_documents": [],
+            "policy_references": [
+              {
+                "id": "TP-2",
+                "title": "Eligible & Excluded Categories",
+                "quote": "**Reimbursable categories:** lodging, meals, airfare, local transport, and reasonable miscellaneous business expenses (misc). **Non-reimbursable (excluded) categories:** alcohol, minibar, entertainment, personal expenses, fines/penalties…"
+              }
+            ],
+            "confidence": 0.9,
+            "explanation": "No reimbursable amount: all claimed items fall under excluded categories (see TP-2). Rejected ₹7,800.",
+            "reason_codes": [
+              "INELIGIBLE_CATEGORY"
+            ]
+          }
+        }
+      },
+      {
+        "n": 15,
+        "node": "validate",
+        "icon": "✅",
+        "label": "Validate",
+        "title": "reconciled draft with engine",
+        "detail": "no discrepancies with engine",
+        "elapsed_ms": 2.5,
+        "args": null,
+        "result": null,
+        "data": {
+          "issues": [],
+          "draft": {
+            "decision": "Reject",
+            "approved_amount": 0.0,
+            "rejected_amount": 7800.0,
+            "deductions": [
+              {
+                "line_item": "Casino & club night",
+                "amount": 6000.0,
+                "reason": "Ineligible category: entertainment",
+                "policy_ref": "TP-2"
+              },
+              {
+                "line_item": "Bar tab",
+                "amount": 1800.0,
+                "reason": "Ineligible category: alcohol",
+                "policy_ref": "TP-2"
+              }
+            ],
+            "missing_documents": [],
+            "policy_references": [
+              {
+                "id": "TP-2",
+                "title": "Eligible & Excluded Categories",
+                "quote": "**Reimbursable categories:** lodging, meals, airfare, local transport, and reasonable miscellaneous business expenses (misc). **Non-reimbursable (excluded) categories:** alcohol, minibar, entertainment, personal expenses, fines/penalties…"
+              }
+            ],
+            "confidence": 0.9,
+            "explanation": "No reimbursable amount: all claimed items fall under excluded categories (see TP-2). Rejected ₹7,800.",
+            "reason_codes": [
+              "INELIGIBLE_CATEGORY"
+            ]
+          },
+          "final": {
+            "decision": "Reject",
+            "approved_amount": 0.0,
+            "rejected_amount": 7800.0,
+            "deductions": [
+              {
+                "line_item": "Casino & club night",
+                "amount": 6000.0,
+                "reason": "Ineligible category: entertainment",
+                "policy_ref": "TP-2"
+              },
+              {
+                "line_item": "Bar tab",
+                "amount": 1800.0,
+                "reason": "Ineligible category: alcohol",
+                "policy_ref": "TP-2"
+              }
+            ],
+            "missing_documents": [],
+            "policy_references": [
+              {
+                "id": "TP-2",
+                "title": "Eligible & Excluded Categories",
+                "quote": "**Reimbursable categories:** lodging, meals, airfare, local transport, and reasonable miscellaneous business expenses (misc). **Non-reimbursable (excluded) categories:** alcohol, minibar, entertainment, personal expenses, fines/penalties…"
+              }
+            ],
+            "confidence": 0.9,
+            "explanation": "No reimbursable amount: all claimed items fall under excluded categories (see TP-2). Rejected ₹7,800.",
+            "reason_codes": [
+              "INELIGIBLE_CATEGORY"
+            ]
+          }
+        }
+      },
+      {
+        "n": 16,
+        "node": "gate",
+        "icon": "🚦",
+        "label": "Gate",
+        "title": "final decision: Reject",
+        "detail": "confidence=0.9 · reason_codes: INELIGIBLE_CATEGORY",
+        "elapsed_ms": 2.6,
+        "args": null,
+        "result": null,
+        "data": {
+          "reason_codes": [
+            "INELIGIBLE_CATEGORY"
+          ],
+          "confidence": 0.9
+        }
+      }
+    ],
+    "n_steps": 16,
+    "n_tools": 9,
+    "total_ms": 2.6,
+    "policy_retrieved": [
+      {
+        "id": "TP-2",
+        "title": "Eligible & Excluded Categories"
+      },
+      {
+        "id": "TP-7",
+        "title": "Receipts & Documentation"
+      },
+      {
+        "id": "TP-8",
+        "title": "Approval Matrix"
+      }
+    ]
+  }
+}

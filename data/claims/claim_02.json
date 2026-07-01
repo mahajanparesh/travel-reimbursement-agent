@@ -1,0 +1,17 @@
+{
+  "claim_id": "TRV-2026-002",
+  "employee": { "id": "E-1002", "name": "Arjun Mehta", "grade": "L3" },
+  "trip": {
+    "purpose": "Industry conference",
+    "city": "Mumbai",
+    "start_date": "2026-05-18",
+    "end_date": "2026-05-21"
+  },
+  "currency": "INR",
+  "line_items": [
+    { "id": "li1", "category": "airfare", "description": "BLR-BOM round trip", "vendor": "IndiGo", "date": "2026-05-18", "amount": 12000, "cabin": "economy", "receipt": true },
+    { "id": "li2", "category": "lodging", "description": "Hotel - 3 nights", "vendor": "Grand Plaza", "date": "2026-05-18", "amount": 24000, "nights": 3, "receipt": true },
+    { "id": "li3", "category": "meals", "description": "Meals - 3 days", "vendor": "Assorted", "date": "2026-05-18", "amount": 4200, "days": 3, "receipt": true },
+    { "id": "li4", "category": "local_transport", "description": "Cabs - 3 days", "vendor": "Uber", "date": "2026-05-18", "amount": 1500, "days": 3, "receipt": true }
+  ]
+}

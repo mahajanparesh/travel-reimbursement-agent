@@ -1,0 +1,17 @@
+{
+  "claim_id": "TRV-2026-005",
+  "employee": { "id": "E-1005", "name": "Sanjay Gupta", "grade": "L3" },
+  "trip": {
+    "purpose": "Vendor meeting",
+    "city": "Chennai",
+    "start_date": "2026-05-08",
+    "end_date": "2026-05-10"
+  },
+  "currency": "INR",
+  "line_items": [
+    { "id": "li1", "category": "airfare", "description": "BLR-MAA round trip", "vendor": "IndiGo", "date": "2026-05-08", "amount": 9000, "cabin": "economy", "receipt": true },
+    { "id": "li2", "category": "lodging", "description": "Hotel - 2 nights", "vendor": "Marina Bay Hotel", "date": "2026-05-08", "amount": 10000, "nights": 2, "receipt": true },
+    { "id": "li3", "category": "meals", "description": "Meals - 3 days", "vendor": "Assorted", "date": "2026-05-08", "amount": 3600, "days": 3, "receipt": true },
+    { "id": "li4", "category": "local_transport", "description": "Cab (post-trip errand)", "vendor": "Ola", "date": "2026-05-15", "amount": 700, "days": 1, "receipt": true }
+  ]
+}

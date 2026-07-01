@@ -1,0 +1,16 @@
+# Core (required to run the agent + CLI)
+langgraph>=1.0
+langchain-core>=1.0
+langchain-openai>=1.0        # only imported in live mode (Azure / OpenAI-compatible)
+pydantic>=2.6
+pyyaml>=6.0
+python-dotenv>=1.0
+
+# UI (optional enhancement)
+streamlit>=1.36
+
+# Tests (optional)
+pytest>=8.0
+
+# MCP tool server (optional enhancement) — install separately if desired:
+# fastmcp>=2.0

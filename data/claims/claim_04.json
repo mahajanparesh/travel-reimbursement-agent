@@ -1,0 +1,17 @@
+{
+  "claim_id": "TRV-2026-004",
+  "employee": { "id": "E-1004", "name": "Priya Nair", "grade": "L4" },
+  "trip": {
+    "purpose": "Client visit",
+    "city": "Delhi",
+    "start_date": "2026-06-01",
+    "end_date": "2026-06-03"
+  },
+  "currency": "INR",
+  "line_items": [
+    { "id": "li1", "category": "airfare", "description": "BLR-DEL round trip", "vendor": "Vistara", "date": "2026-06-01", "amount": 15000, "cabin": "business", "receipt": true },
+    { "id": "li2", "category": "lodging", "description": "Hotel - 2 nights", "vendor": "Capital Inn", "date": "2026-06-01", "amount": 11000, "nights": 2, "receipt": false },
+    { "id": "li3", "category": "meals", "description": "Meals - 3 days", "vendor": "Assorted", "date": "2026-06-01", "amount": 3000, "days": 3, "receipt": true },
+    { "id": "li4", "category": "local_transport", "description": "Cabs - 3 days", "vendor": "Uber", "date": "2026-06-01", "amount": 1800, "days": 3, "receipt": true }
+  ]
+}

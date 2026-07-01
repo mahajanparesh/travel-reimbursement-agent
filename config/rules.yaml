@@ -1,0 +1,63 @@
+# Travel Reimbursement — structured rules (mock data, POC)
+# Consumed deterministically by the tools + decision engine.
+# The narrative counterpart (with citable section IDs) lives in policy/travel_policy.md.
+
+currency: INR
+
+# City tiers drive per-diem/limit lookups. Anything not listed => tier_3.
+city_tiers:
+  tier_1: [Mumbai, Delhi, New Delhi, Bengaluru, Bangalore, Chennai, Kolkata, Hyderabad, Pune, Gurgaon, Gurugram, Noida]
+  tier_2: [Jaipur, Ahmedabad, Kochi, Chandigarh, Indore, Coimbatore, Nagpur, Lucknow, Bhopal, Visakhapatnam]
+
+# Per-category spend limits.
+limits:
+  lodging:            # per night
+    tier_1: 6000
+    tier_2: 4500
+    tier_3: 3000
+  meals:              # per day (per diem)
+    tier_1: 1500
+    tier_2: 1200
+    tier_3: 1000
+  local_transport:    # per day
+    tier_1: 800
+    tier_2: 600
+    tier_3: 500
+  airfare:            # per trip (flat cap; cabin eligibility below)
+    flat: 20000
+  misc:               # per item (flat cap)
+    flat: 2000
+
+# Allowed cabin class by employee grade (airfare).
+flight_class:
+  L1: economy
+  L2: economy
+  L3: premium_economy
+  L4: business
+  L5: business
+
+eligibility:
+  allowed: [lodging, meals, airfare, local_transport, misc]
+  excluded: [alcohol, minibar, entertainment, personal, fines, laundry]
+  receipt_required_above: 500     # any single line item above this needs an attached receipt
+
+# Total-claim amount bands -> required approver. Informational routing metadata
+# (does NOT by itself force Manual Review in this POC).
+approval_matrix:
+  - max_amount: 10000
+    approver: auto
+    auto_approvable: true
+  - max_amount: 50000
+    approver: manager
+    auto_approvable: false
+  - max_amount: 200000
+    approver: finance_head
+    auto_approvable: false
+  - max_amount: null            # anything above the previous band
+    approver: cfo
+    auto_approvable: false
+
+duplicate_detection:
+  match_fields: [vendor, date, amount]   # a line item matching a historical one on all of these is a suspected duplicate
+
+confidence_threshold: 0.60      # below this, route to Manual Review

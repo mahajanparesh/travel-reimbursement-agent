@@ -1,0 +1,5 @@
+claim_id,employee_id,employee_name,grade,purpose,city,start_date,end_date,li_id,category,description,vendor,date,amount,nights,days,cabin,receipt
+TRV-2026-001,E-1001,Neha Sharma,L2,Client meeting,Pune,2026-06-10,2026-06-11,li1,lodging,Hotel - 1 night,Cityline Suites,2026-06-10,5000,1,,,true
+TRV-2026-001,E-1001,Neha Sharma,L2,Client meeting,Pune,2026-06-10,2026-06-11,li2,meals,Meals - 1 day,Assorted,2026-06-10,1200,,1,,true
+TRV-2026-001,E-1001,Neha Sharma,L2,Client meeting,Pune,2026-06-10,2026-06-11,li3,local_transport,Airport cab,Ola,2026-06-10,600,,1,,true
+

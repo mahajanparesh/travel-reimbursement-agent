@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# Virtual env
+.venv/
+venv/
+
+# Secrets / local config
+.env
+
+# OS
+.DS_Store

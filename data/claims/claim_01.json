@@ -1,0 +1,16 @@
+{
+  "claim_id": "TRV-2026-001",
+  "employee": { "id": "E-1001", "name": "Neha Sharma", "grade": "L2" },
+  "trip": {
+    "purpose": "Client meeting",
+    "city": "Pune",
+    "start_date": "2026-06-10",
+    "end_date": "2026-06-11"
+  },
+  "currency": "INR",
+  "line_items": [
+    { "id": "li1", "category": "lodging", "description": "Hotel - 1 night", "vendor": "Cityline Suites", "date": "2026-06-10", "amount": 5000, "nights": 1, "receipt": true },
+    { "id": "li2", "category": "meals", "description": "Meals - 1 day", "vendor": "Assorted", "date": "2026-06-10", "amount": 1200, "days": 1, "receipt": true },
+    { "id": "li3", "category": "local_transport", "description": "Airport cab", "vendor": "Ola", "date": "2026-06-10", "amount": 600, "days": 1, "receipt": true }
+  ]
+}

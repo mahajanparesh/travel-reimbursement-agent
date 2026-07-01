@@ -1,0 +1,27 @@
+{
+  "_comment": "Mock corpus of previously submitted claims, used by detect_duplicate (matches on vendor+date+amount).",
+  "history": [
+    {
+      "claim_id": "TRV-2026-000",
+      "employee_id": "E-1005",
+      "line_items": [
+        { "category": "airfare", "vendor": "IndiGo", "date": "2026-05-08", "amount": 9000 },
+        { "category": "lodging", "vendor": "Marina Bay Hotel", "date": "2026-05-08", "amount": 10000 }
+      ]
+    },
+    {
+      "claim_id": "TRV-2025-311",
+      "employee_id": "E-1002",
+      "line_items": [
+        { "category": "airfare", "vendor": "Vistara", "date": "2026-01-15", "amount": 8000 }
+      ]
+    },
+    {
+      "claim_id": "TRV-2025-289",
+      "employee_id": "E-1001",
+      "line_items": [
+        { "category": "lodging", "vendor": "Cityline Suites", "date": "2026-02-02", "amount": 4800 }
+      ]
+    }
+  ]
+}

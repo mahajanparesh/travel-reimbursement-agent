@@ -1,0 +1,26 @@
+{
+  "_comment": "Mock receipt metadata (date, amount, category, vendor, attachment_status). Mirrors the 'receipt' flags on the claim line items; the engine treats the line-item flag as authoritative.",
+  "receipts": [
+    { "claim_id": "TRV-2026-001", "line_item_id": "li1", "category": "lodging", "vendor": "Cityline Suites", "date": "2026-06-10", "amount": 5000, "attachment_status": "attached" },
+    { "claim_id": "TRV-2026-001", "line_item_id": "li2", "category": "meals", "vendor": "Assorted", "date": "2026-06-10", "amount": 1200, "attachment_status": "attached" },
+    { "claim_id": "TRV-2026-001", "line_item_id": "li3", "category": "local_transport", "vendor": "Ola", "date": "2026-06-10", "amount": 600, "attachment_status": "attached" },
+
+    { "claim_id": "TRV-2026-002", "line_item_id": "li1", "category": "airfare", "vendor": "IndiGo", "date": "2026-05-18", "amount": 12000, "attachment_status": "attached" },
+    { "claim_id": "TRV-2026-002", "line_item_id": "li2", "category": "lodging", "vendor": "Grand Plaza", "date": "2026-05-18", "amount": 24000, "attachment_status": "attached" },
+    { "claim_id": "TRV-2026-002", "line_item_id": "li3", "category": "meals", "vendor": "Assorted", "date": "2026-05-18", "amount": 4200, "attachment_status": "attached" },
+    { "claim_id": "TRV-2026-002", "line_item_id": "li4", "category": "local_transport", "vendor": "Uber", "date": "2026-05-18", "amount": 1500, "attachment_status": "attached" },
+
+    { "claim_id": "TRV-2026-003", "line_item_id": "li1", "category": "entertainment", "vendor": "Club XYZ", "date": "2026-04-05", "amount": 6000, "attachment_status": "attached" },
+    { "claim_id": "TRV-2026-003", "line_item_id": "li2", "category": "alcohol", "vendor": "Beach Bar", "date": "2026-04-05", "amount": 1800, "attachment_status": "attached" },
+
+    { "claim_id": "TRV-2026-004", "line_item_id": "li1", "category": "airfare", "vendor": "Vistara", "date": "2026-06-01", "amount": 15000, "attachment_status": "attached" },
+    { "claim_id": "TRV-2026-004", "line_item_id": "li2", "category": "lodging", "vendor": "Capital Inn", "date": "2026-06-01", "amount": 11000, "attachment_status": "missing" },
+    { "claim_id": "TRV-2026-004", "line_item_id": "li3", "category": "meals", "vendor": "Assorted", "date": "2026-06-01", "amount": 3000, "attachment_status": "attached" },
+    { "claim_id": "TRV-2026-004", "line_item_id": "li4", "category": "local_transport", "vendor": "Uber", "date": "2026-06-01", "amount": 1800, "attachment_status": "attached" },
+
+    { "claim_id": "TRV-2026-005", "line_item_id": "li1", "category": "airfare", "vendor": "IndiGo", "date": "2026-05-08", "amount": 9000, "attachment_status": "attached" },
+    { "claim_id": "TRV-2026-005", "line_item_id": "li2", "category": "lodging", "vendor": "Marina Bay Hotel", "date": "2026-05-08", "amount": 10000, "attachment_status": "attached" },
+    { "claim_id": "TRV-2026-005", "line_item_id": "li3", "category": "meals", "vendor": "Assorted", "date": "2026-05-08", "amount": 3600, "attachment_status": "attached" },
+    { "claim_id": "TRV-2026-005", "line_item_id": "li4", "category": "local_transport", "vendor": "Ola", "date": "2026-05-15", "amount": 700, "attachment_status": "attached" }
+  ]
+}
