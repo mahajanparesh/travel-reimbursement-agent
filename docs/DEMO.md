@@ -104,9 +104,8 @@ The UI provides:
   and the **draft-vs-final reconciliation**.
 - A download button for the decision JSON.
 
-> **Screenshots:** add PNGs of the decision card and the audit trail here (or in a
-> `docs/screenshots/` folder) captured during a live `LLM_MODE=live` run for the
-> submission. The interview demo will be run live.
+> **Screenshots** of the UI on live gpt-5.4 runs are in
+> [§5 below](#5-screenshots--live-gpt-54) / [`screenshots/`](screenshots/).
 
 ---
 
@@ -118,3 +117,38 @@ pytest -q      # 22 tests: unit tests for the tools + scenario eval over all sam
 
 The scenario eval asserts each sample claim reaches its expected decision — a
 reproducible regression net that needs no credentials.
+
+---
+
+## 5. Screenshots — live gpt-5.4
+
+Captured from the Streamlit UI in **live mode** (`azure:gpt-5.4`, `reasoning_effort=medium`).
+These are real model runs — note the LLM-authored reason codes and explanations.
+
+### Approve — TRV-2026-001
+Clean claim, all items within Tier‑1 limits, receipts present → **Approve ₹6,800** (98% confidence, auto-approvable).
+
+![Approve — TRV-2026-001](screenshots/claim_01_approve.png)
+
+### Partially Approve — TRV-2026-002
+Hotel over the ₹6,000/night Tier‑1 cap → **Partially Approve**, ₹35,700 approved / **₹6,000 deducted** (TP‑4), manager approval required.
+
+![Partially Approve — TRV-2026-002](screenshots/claim_02_partially_approve.png)
+
+### Reject — TRV-2026-003
+Only excluded categories (entertainment, alcohol) → **Reject**, ₹0 approved / ₹7,800 rejected (TP‑2).
+
+![Reject — TRV-2026-003](screenshots/claim_03_reject.png)
+
+### Manual Review (missing receipt) — TRV-2026-004
+Lodging receipt (₹11,000) missing on a material item → **Manual Review** (`MISSING_RECEIPT`, TP‑7). Note the ❌ in the Receipt column.
+
+![Manual Review, missing receipt — TRV-2026-004](screenshots/claim_04_manual_review_missing_receipt.png)
+
+### Manual Review (duplicate) + validator reconciliation — TRV-2026-005
+Suspected duplicate of TRV‑2026‑000 + a date outside the trip window → **Manual Review** (50% confidence).
+This one is the reliability highlight: the reason codes include **`VALIDATION_ADJUSTED`** and the
+explanation carries a **"[Model draft adjusted: …]"** note — i.e. the deterministic engine/validator
+reconciled gpt‑5.4's draft to the correct, policy-grounded outcome.
+
+![Manual Review, duplicate + reconciliation — TRV-2026-005](screenshots/claim_05_manual_review_duplicate.png)
